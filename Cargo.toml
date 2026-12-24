@@ -1,0 +1,19 @@
+[package]
+name    = "esp32-i2c-fifo-repro"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+critical-section       = "1"
+esp-backtrace          = { git = "https://github.com/esp-rs/esp-hal", rev = "c5fb7fa5c267203c0d32b9902345a279d99b5ded", features = ["esp32", "panic-handler", "log-04"] }
+esp-bootloader-esp-idf = { git = "https://github.com/esp-rs/esp-hal", rev = "c5fb7fa5c267203c0d32b9902345a279d99b5ded", features = ["esp32"] }
+esp-hal                = { git = "https://github.com/esp-rs/esp-hal", rev = "c5fb7fa5c267203c0d32b9902345a279d99b5ded", features = ["esp32", "unstable", "log-04"] }
+esp-log                = { git = "https://github.com/esp-rs/esp-hal", rev = "c5fb7fa5c267203c0d32b9902345a279d99b5ded", features = ["esp32", "log-04"] }
+log                    = "0.4"
+
+[profile.release]
+debug         = true
+lto           = "fat"
+codegen-units = 1
+opt-level     = "s"
